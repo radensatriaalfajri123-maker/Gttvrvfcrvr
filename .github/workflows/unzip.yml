@@ -1,40 +1,17 @@
-name: Unzip dan Buat APK
+name: Hapus File Lama
 on:
   workflow_dispatch:
-  push:
-    paths: ['CJL.zip']
 permissions:
   contents: write
 jobs:
-  build:
+  hapus:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Unzip
+      - name: Hapus
         run: |
-          unzip -o CJL.zip -d /tmp/isi
-          rm -rf /tmp/isi/CJL/.github
-          cp -r /tmp/isi/CJL/. .
-      - name: Simpan ke repository
-        run: |
+          git rm -r -q --ignore-unmatch app core contoh .gitignore README.md build.gradle settings.gradle cjl.bat cjl.sh
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Unzip CJL"
+          git diff --cached --quiet || git commit -m "Hapus file lama"
           git push
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-      - name: Build APK
-        run: gradle assembleDebug --stacktrace
-      - name: Cari APK
-        run: find . -name "*.apk"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CJL-apk
-          path: '**/*.apk'
-          if-no-files-found: error
