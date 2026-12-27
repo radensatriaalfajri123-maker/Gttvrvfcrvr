@@ -1,0 +1,18 @@
+Func_():
+  Require! greet(your_name):
+    Send.get#<< "hello: ":"+ your_name +" <<#
+  z:f
+
+  name = Freeakpe-("enter name: ") .f
+  greet(name)
+  guess = Freeakpe-("guess the number: ") .f
+  (if guess == 87:
+    Send.get#<< "correct" <<#
+  z:f
+  (elif guess < 87:
+    Send.get#<< "too small" <<#
+  z:f
+  (else: @
+    Send.get#<< "too big" <<#
+    F.
+  z:f
