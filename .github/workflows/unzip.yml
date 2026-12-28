@@ -1,40 +1,22 @@
-name: Unzip dan Buat APK
+name: Hapus Semua
 on:
   workflow_dispatch:
-  push:
-    paths: ['CJL.zip']
+    inputs:
+      yakin:
+        description: 'Ketik HAPUS untuk menghapus semua'
+        required: true
 permissions:
   contents: write
 jobs:
-  build:
+  hapus:
+    if: inputs.yakin == 'HAPUS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Unzip
+      - name: Hapus semua
         run: |
-          unzip -o CJL.zip -d /tmp/isi
-          rm -rf /tmp/isi/CJL/.github
-          cp -r /tmp/isi/CJL/. .
-      - name: Simpan ke repository
-        run: |
+          git rm -r -q --ignore-unmatch -- . ':!.github'
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Unzip CJL"
+          git diff --cached --quiet || git commit -m "Hapus semua file"
           git push
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-      - name: Build APK
-        run: gradle assembleDebug --stacktrace
-      - name: Cari APK
-        run: find . -name "*.apk"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CJL-apk
-          path: '**/*.apk'
-          if-no-files-found: error
