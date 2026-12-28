@@ -1,0 +1,7 @@
+kip@ gemini
+Func_():
+  Prompt.gemini = """Kamu asisten ramah. Jawab singkat pakai bahasa Indonesia."""
+  humman*emosi = #<< """Santai dan hangat seperti teman""">>
+  $<model = gemini-4-hydrogen>$
+  os.ferinkey = (api_key_gemini)
+  Freeakpe-("kamu: ").lowerfish:gemini
